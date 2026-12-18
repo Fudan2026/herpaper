@@ -80,6 +80,17 @@ a:hover{text-decoration:underline}
 .hero.slim h1{font-size:21px}
 .hero p{margin:0;opacity:.92;max-width:760px;font-size:13px;position:relative}
 
+/* 首屏的手册 / 专栏入口（index.html v1 与顶栏共用同一批链接） */
+.hero-links{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hero-links a{font-size:12px;font-weight:650;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;transition:.16s}
+.hero-links a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+.hb-grid{gap:12px}
+.hb-item{display:flex;flex-direction:column;gap:5px;background:var(--chip);border:1px solid var(--line);border-radius:11px;padding:12px 14px;transition:.16s}
+.hb-item:hover{border-color:var(--brand);background:var(--brand-soft);text-decoration:none;transform:translateY(-1px)}
+.hb-item b{font-size:13px;color:var(--ink);font-weight:700}
+.hb-item span{font-size:11.5px;color:var(--ink2);line-height:1.65}
+.hb-item:hover b{color:var(--brand)}
+
 /* cards & grids */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
 .card-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}

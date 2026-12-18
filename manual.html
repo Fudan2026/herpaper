@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用户手册 · HerPaper</title>
+<meta name="description" content="HerPaper 用户手册：第一次用，按上手顺序完成三件事——检索或导入文献、建起自己的库、写出一条引用。">
+<meta name="keywords" content="HerPaper,用户手册,上手教程,文献管理,参考文献,边写边引">
+<link rel="canonical" href="https://fudan2026.github.io/herpaper/manual.html">
+<meta property="og:title" content="HerPaper 用户手册 · 从一篇文献到第一条引用">
+<meta property="og:description" content="按上手顺序：检索或导入文献 → 建起自己的库 → 写出一条引用。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fudan2026.github.io/herpaper/manual.html">
+<meta property="og:image" content="https://fudan2026.github.io/herpaper/assets/herpaper-icon-512.png">
+<link rel="stylesheet" href="promo.css">
+<link rel="stylesheet" href="handbook.css">
+<link rel="icon" type="image/png" href="assets/herpaper-icon-32.png">
+<link rel="apple-touch-icon" href="assets/herpaper-icon-192.png">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand"><img class="brand-icon" src="assets/herpaper-icon-32.png" alt=""> HerPaper</div>
+    <nav class="nav-links">
+      <a href="manual.html" aria-current="page" style="color:var(--brand);font-weight:700">用户手册</a>
+      <a href="ai-guide.html">给 AI 用的手册</a>
+      <a href="phd.html">PhD students 专栏</a>
+      <a href="advisors.html">导师专栏</a>
+      <a href="promo.html">介绍页</a>
+    </nav>
+    <a class="btn primary small" href="index.html">打开工作台 →</a>
+  </div>
+</header>
+
+<section class="hero doc-hero">
+  <div class="wrap">
+    <div class="eyebrow">USER MANUAL · 用户手册</div>
+    <h1>第一次用 HerPaper：<br>从一篇文献到第一条引用</h1>
+    <p class="lead">不用先看完所有功能。按下面的顺序做三件事——<b>收进文献、建起自己的库、写出一条引用</b>——大约十分钟，你就已经把最常用的路走通了一遍。</p>
+    <div class="cta-row">
+      <a class="btn primary big" href="index.html">打开工作台，边看边做</a>
+      <a class="btn ghost big" href="#step1">从第 1 步开始 ↓</a>
+    </div>
+  </div>
+</section>
+
+<div class="doc-wrap">
+  <aside class="toc" aria-label="本页目录">
+    <b>本页目录</b>
+    <a href="#before">开始前：打开哪里</a>
+    <a href="#step1">第 1 步 · 把文献收进来</a>
+    <a class="sub" href="#step1-search">方式 A：联网检索</a>
+    <a class="sub" href="#step1-file">方式 B：导入导出文件</a>
+    <a class="sub" href="#step1-paste">方式 C：粘贴 DOI 列表</a>
+    <a href="#step2">第 2 步 · 建起自己的库</a>
+    <a href="#step3">第 3 步 · 写出一条引用</a>
+    <a href="#next">做完之后：下一步做什么</a>
+    <a href="#backup">换电脑、备份与隐私</a>
+    <a href="#faq">常见问题</a>
+    <a href="#columns">PhD students 与导师专栏</a>
+  </aside>
+
+  <main class="doc-body">
+
+    <!-- 开始前 -->
+    <section id="before">
+      <h2>开始前：打开哪里</h2>
+      <p>HerPaper 是一个跑在浏览器里的文献工作台，<b>不用安装、不用注册账号</b>。你只需要打开一个地址：</p>
+      <div class="path"><b>最省事</b><span class="arrow">→</span>直接打开 <a class="inline" href="https://fudan2026.github.io/herpaper/" target="_blank" rel="noopener">https://fudan2026.github.io/herpaper/</a>（在线版）</div>
+      <div class="path"><b>想在电脑上跑一份本地服务</b><span class="arrow">→</span>在项目目录双击 <code class="k">start.command</code>，或运行 <code class="k">python3 serve.py</code>，然后打开 <code class="k">http://127.0.0.1:8765</code></div>
+      <div class="check">
+        <b>怎么知道已经打开了？</b>
+        <ul>
+          <li>左边出现 01–09 九个栏目，最上面是 <span class="ui">01 检索建库</span>。</li>
+          <li>页面右上角有 <span class="ui">N 篇文献</span> 的计数，第一次是 0。</li>
+          <li>左边栏底部写着「数据仅存本机 · 无需账号」。</li>
+        </ul>
+      </div>
+      <div class="tip"><b>先记住一件事：</b>你的文献库、分组、文稿默认都只存在<b>你自己的浏览器里</b>（在线版存在 localStorage；本地服务版存在 <code class="k">herpaper/data/state.json</code>）。不会上传到任何服务器。换电脑或清浏览器数据前，记得按文末「换电脑、备份与隐私」导出备份。</div>
+    </section>
+
+    <!-- Step 1 -->
+    <section id="step1">
+      <div class="step">
+        <span class="step-kicker">STEP 01 · 收文献</span>
+        <h2><span class="step-no">1</span>把文献收进来</h2>
+        <p>你有三种收法，<b>任选一种能跑通的就行</b>。第一次用，推荐先试方式 A 里的「载入示例专题」，点一下就有 5 篇文献进库，后面两步马上可以练。</p>
+
+        <h3 id="step1-search">方式 A：联网检索，点「加入库」</h3>
+        <div class="path"><b>打开</b><span class="arrow">→</span>左边栏 <span class="ui">01 检索建库</span> <span class="arrow">→</span> 顶部「联网检索」那张卡片</div>
+        <ol>
+          <li>在输入框里填关键词、题名、作者或 DOI，例如 <code class="k">CRISPR gene editing</code>。也可以直接点输入框下面的示例词。</li>
+          <li>右边「数据源」默认是 <b>OpenAlex</b>，也可以换成 Europe PMC、arXiv 金融·经济 (q-fin)、Semantic Scholar，或「DOI 精确」。年份、文献类型、开放获取都是可选的筛选项。</li>
+          <li>点 <span class="ui">检索</span>（或直接按回车）。下面会出现结果卡片：题名、期刊、年份、被引数、摘要、主题标签。</li>
+          <li>收进库有两种点法：单篇就点卡片右下角的 <span class="ui green">加入库</span>；想一整页都收，就点结果区下方右侧的 <span class="ui">全部加入库</span>。</li>
+        </ol>
+        <div class="check">
+          <b>做成这样就是成功了：</b>
+          <ul>
+            <li>顶栏的「N 篇文献」数字变大了。</li>
+            <li>刚点过的那篇按钮变成「已在库中」；单篇点的时候按钮先变成「已收入」。</li>
+            <li>左下角弹出提示（例如「导入完成」或计数更新）。</li>
+          </ul>
+        </div>
+        <div class="tip"><b>只想先随便练练手？</b>点「检索」按钮旁边那排示例词里的 <span class="ui">载入示例专题（5 篇）</span>，5 篇文献会直接进库。</div>
+
+        <h3 id="step1-file">方式 B：把已经下载的导出文件拖进来</h3>
+        <p>如果你在 Web of Science、EndNote、Zotero 里已经攒了一批文献，导出成文件拖进页面就行。</p>
+        <div class="path"><b>打开</b><span class="arrow">→</span><span class="ui">01 检索建库</span> <span class="arrow">→</span> 下方左边的「导入 WoS / EndNote / Zotero」卡片</div>
+        <ol>
+          <li>把文件拖进虚线框；或者点框里的 <span class="ui">选择文件</span>（可以一次多选）。支持的格式：<code class="k">.txt .ris .enw .bib .csv .json .nbib</code>。</li>
+          <li>Web of Science 的导出路径：检索结果页 → <b>导出</b> → 选 <b>EndNote Desktop</b> 或 <b>RIS</b> → 保存后拖进来。文件里的 <code class="k">UT WOS:…</code> 入藏号会被保留，以后能一键跳回全记录页。</li>
+        </ol>
+        <div class="check">
+          <b>做成这样就是成功了：</b>
+          <ul>
+            <li>页面弹出提示「导入完成：新增 N 篇，补全 M 篇」。</li>
+            <li>顶栏「N 篇文献」数字增加；点左边 <span class="ui">05 管理与分析</span> 能在表格里看到它们。</li>
+          </ul>
+        </div>
+
+        <h3 id="step1-paste">方式 C：手里只有一串 DOI 或题名</h3>
+        <div class="path"><b>打开</b><span class="arrow">→</span><span class="ui">01 检索建库</span> <span class="arrow">→</span> 下方右边的「粘贴导入」卡片</div>
+        <ol>
+          <li>在文本框里<b>一行一个 DOI</b>（例如 <code class="k">10.1038/nbt.3439</code>），也可以直接粘贴 BibTeX 或 WoS 导出文本。</li>
+          <li>点 <span class="ui">解析并加入库</span>。DOI 会自动向 OpenAlex 补全作者、期刊、摘要和被引数。</li>
+        </ol>
+        <div class="check"><b>做成这样就是成功了：</b>左下角提示「正在解析 DOI…」后，顶栏文献数增加；到 <span class="ui">05 管理与分析</span> 能看到带作者、期刊、年份的条目。</div>
+        <div class="warn"><b>如果检索失败或一直转圈：</b>多半是当前网络连不上 OpenAlex 等开放接口。换一个数据源再试，或者用方式 B / C 导入已有文件；在线版连不上时，也可以改用本地服务版。</div>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="step2">
+      <div class="step">
+        <span class="step-kicker">STEP 02 · 建库</span>
+        <h2><span class="step-no">2</span>建起自己的库</h2>
+        <p>文献进库之后都是一堆散条目。花两分钟给它们分组、打标签，后面写作时才能一眼找到要引的那一篇。</p>
+        <div class="path"><b>打开</b><span class="arrow">→</span>左边栏 <span class="ui">05 管理与分析</span></div>
+        <ol>
+          <li><b>建一个分组。</b>点 <span class="ui">＋ 新建分组</span>，输入名字（比如「综述-核心」或「2026-方法」），确定。</li>
+          <li><b>把文献放进去。</b>在表格最左边勾选要归类的文献（表头复选框可以全选当前筛选结果），再点 <span class="ui">选中项加入分组</span>，在下拉里选刚才的组（也可以当场新建一个组名），点「确定」。</li>
+          <li><b>顺手做三件事（可选）。</b>勾选后点 <span class="ui">批量加标签</span> 写主题词（如「CRISPR」「脱靶」）；点 <span class="ui">星标</span> 收藏重点；点题名或行尾的 <span class="ui">编辑</span> 补笔记、改作者/卷期页码。</li>
+          <li><b>重复的合掉。</b>导入几次之后库里可能有重复条目，点 <span class="ui">去重</span>，同一 DOI 或同题名的只留一条。</li>
+        </ol>
+        <div class="check">
+          <b>做成这样就是成功了：</b>
+          <ul>
+            <li>表格「分组 / 标签」列里出现了你刚建的彩色标签。</li>
+            <li>顶部筛选栏的分组下拉能选到你的新分组；选中它之后，表格只剩这个组的文献。</li>
+            <li>页面下半部的四张图（年度发文、期刊 Top 10、研究主题 Top 10、高频作者 Top 10）随库变化而更新。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="step3">
+      <div class="step">
+        <span class="step-kicker">STEP 03 · 写引用</span>
+        <h2><span class="step-no">3</span>写出一条引用</h2>
+        <p>这一步做完，你就走通了 HerPaper 最核心的一条路：正文里的引用标记和文后的参考文献表是联动的，换格式只要动一下下拉框。</p>
+        <div class="path"><b>打开</b><span class="arrow">→</span>左边栏 <span class="ui">07 边写边引</span></div>
+        <ol>
+          <li><b>写一句话。</b>在中间的「正文」框里输入你的句子，比如「已有研究表明基因编辑效率可以显著提升，」，光标停在句末（逗号后面）。</li>
+          <li><b>插入引用。</b>在左侧「文献库」列表里点你要引的那篇文献（列表上方的「筛选文献…」可以快速找到它）。光标处会出现一个 <code class="k">[[PD:1]]</code> 标记，文章里就叫它引用标记。</li>
+          <li><b>看结果。</b>中间下方的「实时预览」里，标记变成了 <code class="k">[1]</code>；右边「参考文献」立刻列出这篇文献的完整条目，右上角显示「1 条」。</li>
+          <li><b>换格式。</b>在顶部「引文样式」下拉里换一种（GB/T 7714-2015、APA 7th、Vancouver、Nature、IEEE、Chicago、MLA 9），正文标号和文后列表<b>立刻整篇重排</b>；「正文标注」还能在「数字 [1]」和「作者-年」之间切换。</li>
+          <li><b>拿走。</b>点右上角的 <span class="ui">导出 Word .doc</span>、<span class="ui">导出 Markdown</span> 或 <span class="ui">导出 HTML</span>；点 <span class="ui">复制参考文献表</span> 可以直接粘贴到别处。</li>
+        </ol>
+        <div class="check">
+          <b>做成这样就是成功了：</b>
+          <ul>
+            <li>「正文」框里能看到 <code class="k">[[PD:1]]</code>，「实时预览」里对应位置是这个标号。</li>
+            <li>右侧「参考文献」出现了条目，计数从 0 条变成 1 条。</li>
+            <li>把「引文样式」换成 APA 7th 再换回来，文后条目的格式跟着变（APA 是「作者 (年份). 题名…」，GB/T 7714 带 [J] 标识）。</li>
+            <li>每写一句，左边栏底部状态显示已保存；文稿会自动留在浏览器里，下次打开 <span class="ui">07 边写边引</span> 它还在。</li>
+          </ul>
+        </div>
+        <div class="tip"><b>两个小细节：</b>① 如果标记插到了正文最前面而不是句末，把它剪切粘贴到句末即可；你也可以直接在「正文」框里手敲 <code class="k">[[PD:1]]</code>，效果一样。② <code class="k">[[PD:n]]</code> 里的数字是「第 n 篇被引用的文献」的编号，不是它在库里的行号——你点哪篇，系统就自动编好号，一般不用手改。</div>
+      </div>
+    </section>
+
+    <!-- 下一步 -->
+    <section id="next">
+      <h2>做完之后：下一步做什么</h2>
+      <p>三件事走通，剩下六个栏目都是按需取用，不用一次学完。按你眼下要解决的问题找：</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>你现在的任务</th><th>去哪个栏目</th><th>第一步点什么</th></tr></thead>
+          <tbody>
+            <tr><td>想顺藤摸瓜找更多文献</td><td><span class="ui">03 全记录与相关文献</span></td><td>在文献条目上点 <span class="ui">相关记录</span> 或 <span class="ui">引文链条</span>，再把合适的「加入库」</td></tr>
+            <tr><td>想知道这批文献的被引情况、h 指数</td><td><span class="ui">04 引文报告</span></td><td>点 <span class="ui">刷新被引数据</span>；可 <span class="ui">导出报告 CSV</span> 或 <span class="ui">打印 / 存 PDF</span></td></tr>
+            <tr><td>想把文献库发给合作者或导师看</td><td><span class="ui">06 共享协同</span></td><td>填分享名称、选范围，点 <span class="ui">生成共享链接</span>（在线版会下载一个自包含 HTML 快照，发给谁都能直接打开）</td></tr>
+            <tr><td>要投稿，想按期刊结构搭骨架</td><td><span class="ui">08 投稿模板</span></td><td>选目标期刊，点 <span class="ui">生成模板</span>；再点 <span class="ui">套用该期刊引文样式</span> 让写作区跟着换</td></tr>
+            <tr><td>论文写好了，不知道投哪本刊</td><td><span class="ui">09 期刊匹配</span></td><td>填标题和摘要（或从库中选一篇自动填入），点 <span class="ui">匹配期刊</span></td></tr>
+            <tr><td>想和 Zotero 同步、或把库放到本机文件</td><td><span class="ui">02 跨平台同步</span></td><td>用本地服务版打开后再做 Zotero 增量同步；网页版做整库导出 / 恢复</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 备份与隐私 -->
+    <section id="backup">
+      <h2>换电脑、备份与隐私</h2>
+      <ul>
+        <li><b>数据在哪：</b>在线版（GitHub Pages）存在你当前浏览器的 localStorage；本地服务版（<code class="k">http://127.0.0.1:8765</code>）存在本机文件 <code class="k">herpaper/data/state.json</code>。两者都不会自动上传。</li>
+        <li><b>导出备份：</b>左边栏 <span class="ui">02 跨平台同步</span> → 「整库导出 / 恢复」卡片 → <span class="ui">完整备份 .json</span>。这一个文件里包含文献库、分组、文稿和设置。</li>
+        <li><b>换电脑：</b>在新电脑打开工作台 → <span class="ui">恢复 .json 备份</span> → 选刚才的文件。如果新库不是空的，会与现有库合并而不是覆盖。</li>
+        <li><b>给 Zotero / EndNote 用：</b>同一张卡片里可以导出 <span class="ui">RIS（Zotero / EndNote）</span>、<span class="ui">BibTeX</span>、<span class="ui">CSV 表格</span>、<span class="ui">CSL-JSON</span>。</li>
+        <li><b>会出网的操作：</b>只有你主动点检索、刷新被引、拉取引文链条、解析 DOI 时，才会连接 OpenAlex / Europe PMC / arXiv / Semantic Scholar。没有统计脚本，没有遥测。</li>
+        <li><b>云端同步：</b>默认关闭。只有在线登录 SuPro 并手动点 <span class="ui">开启云端同步</span> 才会把库同步到你的 SuPro 账号；不想要就保持不动。</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2>常见问题</h2>
+      <div class="faq"><h3>为什么网页版里 Zotero 同步用不了？</h3><p>浏览器不允许网页去连接你电脑本机的 23119 端口。要用 Zotero 增量同步，请用本地服务版打开（双击 <code class="k">start.command</code> 或运行 <code class="k">python3 serve.py</code>，访问 <code class="k">http://127.0.0.1:8765</code>）。网页版仍然可以用 RIS / BibTeX 文件与 Zotero 双向导入导出。</p></div>
+      <div class="faq"><h3>清浏览器数据会不会把库清掉？</h3><p>在线版会。清站点数据、换浏览器、用无痕窗口之前，先在 <span class="ui">02 跨平台同步</span> 点 <span class="ui">完整备份 .json</span> 存好。</p></div>
+      <div class="faq"><h3>界面想换成英文 / 深色模式？</h3><p>左边栏底部右边有 <span class="ui">EN</span> 按钮切换中英文，旁边的月亮 / 太阳图标切换深浅色。</p></div>
+      <div class="faq"><h3>忘了某个栏目的按钮在哪？</h3><p>按 <code class="k">Ctrl / ⌘ + K</code> 打开命令面板，输入栏目名或文献题名；按 <code class="k">?</code> 看快捷键；按 <code class="k">/</code> 直接跳到检索框。</p></div>
+      <div class="faq"><h3>我实在不想自己点，能不能让 AI 替我操作？</h3><p>可以。把 <a class="inline" href="ai-guide.html">给 AI 用的手册</a> 交给你的机器人、AI 软件或能操作电脑的工具，里面写清了打开哪里、点什么、怎样确认做成了。</p></div>
+    </section>
+
+    <!-- 专栏 -->
+    <section id="columns">
+      <h2>两个专门栏目</h2>
+      <p>如果你正在读博士，或者正在带学生，下面两份专栏是按你们的日常写的，和自己摸索相比省很多弯路。</p>
+      <div class="cols">
+        <a class="col-card" href="phd.html">
+          <div class="k">FOR PHD STUDENTS</div>
+          <h3>PhD students 专栏</h3>
+          <p>为写论文最多的博士生而设：开题综述、组会跟进、论文写作、与导师协作，每一步配好可以直接照做的用法。</p>
+          <span class="go">进入 PhD students 专栏 →</span>
+        </a>
+        <a class="col-card" href="advisors.html">
+          <div class="k">FOR ADVISORS</div>
+          <h3>导师专栏</h3>
+          <p>给课题组导师：一条统一的入门路径、一份全组共建的文献库、共享快照与投稿把关。</p>
+          <span class="go">进入导师专栏 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="pg-foot">
+      <a href="index.html">← 回到工作台</a>
+      <a href="ai-guide.html">下一份：给 AI 用的手册 →</a>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>HerPaper · 开源文献工作台 · 数据仅存你的浏览器与本机</span>
+    <span><a href="index.html">工作台</a> · <a href="manual.html">用户手册</a> · <a href="ai-guide.html">AI 手册</a> · <a href="phd.html">PhD students</a> · <a href="advisors.html">导师专栏</a> · <a href="promo.html">介绍页</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

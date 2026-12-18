@@ -163,6 +163,54 @@ test('parseCSV handles quoted commas and returns [] without a title column', () 
   assert.equal(items[0].title, 'Hello, world');
 });
 
+/* ---------- EndNote tagged export (.enw, "%T" style) ---------- */
+
+const ENW = [
+  '%0 Journal Article',
+  '%T An EndNote Sample Record for Import Testing',
+  '%A Smith, John',
+  '%A Doe, Jane',
+  '%J Journal of Documentation',
+  '%D 2021',
+  '%V 77',
+  '%N 2',
+  '%P 45-60',
+  '%R 10.1000/herpaper.demo.enw1',
+  '%X This record tests EndNote tagged import.',
+  '',
+  '%0 Journal Article',
+  '%T Second EndNote Record',
+  '%A Lee, Ming',
+  '%D 2018/05/01',
+  '%J Research Policy',
+  '%R 10.1000/herpaper.demo.enw2',
+].join('\n');
+
+test('parseAny parses EndNote .enw exports and splits records on blank lines', () => {
+  const r = PD.parseAny(ENW, 'sample.enw');
+  assert.equal(r.items.length, 2);
+  const it = r.items[0];
+  assert.equal(it.title, 'An EndNote Sample Record for Import Testing');
+  assert.deepEqual(it.authors, ['Smith, John', 'Doe, Jane']);
+  assert.equal(it.journal, 'Journal of Documentation');
+  assert.equal(it.year, '2021');
+  assert.equal(it.volume, '77');
+  assert.equal(it.issue, '2');
+  assert.equal(it.pages, '45-60');
+  assert.equal(it.doi, '10.1000/herpaper.demo.enw1');
+  assert.equal(it.abstract, 'This record tests EndNote tagged import.');
+  assert.equal(r.items[1].title, 'Second EndNote Record');
+  assert.equal(r.items[1].year, '2018');
+});
+
+test('parseAny detects EndNote content even when the file is named .txt', () => {
+  const r = PD.parseAny(ENW, 'export.txt');
+  assert.equal(r.items.length, 2);
+  // RIS and plain text still dispatch the same way as before
+  assert.equal(PD.parseAny('TY  - JOUR\nTI  - RIS still works\nER  - ', 'x.ris').items.length, 1);
+  assert.ok(PD.parseAny('some unrecognizable plain text', 'x.txt').error);
+});
+
 /* ---------- parseAny dispatch ---------- */
 
 test('parseAny dispatches by extension: .json state, .bib, .csv, DOI lists', () => {

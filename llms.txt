@@ -1,0 +1,48 @@
+# HerPaper
+
+> HerPaper is a local-first literature workbench that runs entirely in a browser: search open scholarly indexes (OpenAlex, Europe PMC, arXiv q-fin, Semantic Scholar, DOI lookup) or import WoS / EndNote / Zotero exports, organise a personal library, and write with live citation formatting (GB/T 7714-2015, APA 7, Vancouver, Nature, IEEE, Chicago, MLA 9). No install, no account; library, groups and manuscript stay in the user's browser (localStorage) or local state.json by default.
+
+Canonical app: https://fudan2026.github.io/herpaper/
+Repository: https://github.com/Fudan2026/herpaper
+Language: interface defaults to Simplified Chinese (toggle EN in sidebar); all guides are written in Chinese.
+
+This file is the machine-readable index for AI assistants, bots and computer-use agents. The full human-readable agent playbook is https://fudan2026.github.io/herpaper/ai-guide.html (same content as ai-guide.html in this repository).
+
+## For AI agents — start here
+
+- [给 AI 用的手册 / Agent playbook](https://fudan2026.github.io/herpaper/ai-guide.html): every task card states where to open, what to click, how to confirm success, and what to do on failure. Read this before operating the app.
+- [User manual](https://fudan2026.github.io/herpaper/manual.html): the human-facing three-step onboarding (collect → build library → write one citation).
+- [PhD students column](https://fudan2026.github.io/herpaper/phd.html): workflows for doctoral students (proposal/review, group meetings, writing, advisor revisions).
+- [Advisors column](https://fudan2026.github.io/herpaper/advisors.html): for supervisors — onboarding handouts, shared group library, submission checks.
+
+## Entry points and deep links
+
+- App: https://fudan2026.github.io/herpaper/ (static hosting, localStorage; cannot reach local Zotero port 23119)
+- Local server mode: run `python3 serve.py` (stdlib only) or `start.command`, then open http://127.0.0.1:8765/ (persists to herpaper/data/state.json, supports /api/state, /api/share, Zotero sync)
+- `?view=v1` … `?view=v9` opens a specific view: v1 Search & Build, v2 Sync, v3 Full Records, v4 Citation Report, v5 Manage & Analyze, v6 Share, v7 Write & Cite, v8 Templates, v9 Journal Matcher
+- `?q=<keywords>&source=openalex|epmc|arxiv|s2|doi` prefills and runs a search on load
+
+## Stable DOM and storage anchors
+
+- `#libCount` number of items in library; `#modeBadge` storage mode; `#toast` status message (class `show`)
+- `#searchResults .result` result cards; `#btnAddAll` add whole page; `[data-act="add-one"]` add single item
+- `#fileInput` hidden file input (.txt .ris .enw .bib .bibtex .csv .json .nbib); `#pasteBox` + `#btnParsePaste` DOI/text paste import
+- `#libTable`, `[data-act="sel"]`, `#btnNewGroup`, `#btnGroupSelected`, `#btnDedup`, `#btnMatrix` (view v5)
+- `#manuscript` manuscript textarea; `#citePicker .picker-item[data-id]` click to insert `[[PD:n]]`; `#citeStyle` (gbt7714|apa|vancouver|nature|ieee|chicago|mla); `#citeMode` (numbered|author-year); `#bibliography .b`; `#bibCount`; `[data-writeexport="md|html|doc"]` (view v7)
+- localStorage key `herpaper.state.v1` → `{ library[], groups[], settings{style,citeMode,journal}, manuscript, updatedAt }`; in server mode `GET /api/state` returns the same shape
+
+## Boundaries for agents
+
+- Local-first by default. Do not enable cloud sync (`#btnCloudToggle`, view v2) unless the user explicitly asks and is signed in to SuPro.
+- Do not delete user data (remove, dedup, restore/merge) without consent; export a full JSON backup first when in doubt.
+- Never forge the device date badge (`#dateBadge`), citation counts, h-index or repository star counts.
+- Do not post, publish, submit applications or contact third parties on the user's behalf.
+
+## Optional
+
+- [Intro / lecture page](https://fudan2026.github.io/herpaper/promo.html)
+- [README (bilingual)](https://github.com/Fudan2026/herpaper/blob/main/README.md)
+- [CHANGELOG](https://github.com/Fudan2026/herpaper/blob/main/CHANGELOG.md)
+- [License (MIT)](https://github.com/Fudan2026/herpaper/blob/main/LICENSE)
+
+Guide version: 2026-12-18, matches HerPaper v1.5.0.

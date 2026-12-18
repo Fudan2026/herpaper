@@ -4,6 +4,30 @@
 
 All notable changes are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and semantic versioning.
 
+## [1.6.0] — 2026-12-18
+
+### Added
+- **用户手册 `manual.html`**：给第一次来的人，按上手顺序写——① 检索或导入文献 → ② 建起自己的库 → ③ 写出一条引用；每步附「做成这样就是成功了」，另含备份与隐私、FAQ。
+- **给 AI 用的手册 `ai-guide.html` + 机器可读索引 `llms.txt`**：面向机器人、AI 软件和能操作电脑的工具；任务卡 T01–T11 写明打开哪里、点什么、怎样确认做成了、做不成时怎么办；附深链参数（`?view=`、`?q=&source=`）、稳定 DOM 锚点、`localStorage["herpaper.state.v1"]` 结构与操作边界。
+- **PhD students 专栏 `phd.html`**：为写论文最多、与导师协作最多的博士生单独设栏；开题综述 / 组会汇报 / 论文写作 / 与导师改稿四个阶段的文献工作流，附分组命名法、一周使用节奏与「今天就能做的三件事」。
+- **导师专栏 `advisors.html`**：给课题组导师；统一入门路径、共建课题组文献库、组会与开题材料、写作与投稿把关、数据隐私边界，附可直接复制转发的「学生上手包」与导师-博士生分工表。
+- `handbook.css`：四份手册页共用的文档型版式（目录、步骤卡、确认框、表格、任务卡），基于 `promo.css` 设计令牌，无脚本依赖。
+
+### Changed
+- `index.html`：顶栏新增「用户手册」入口；检索建库首屏新增四份手册 / 专栏的胶囊链接；首屏底部新增「手册与专栏」入口卡。
+- `promo.html`：不再只是讲座介绍页——导航新增「手册与专栏」，首屏新增「用户手册」「给 AI 用的手册」按钮，并新增 `#handbook` 四栏入口区；讲座、核心能力等内容保留。
+- `style.css`：新增 `.hero-links`、`.hb-item` 等入口样式；`promo.css` 新增 `.hb-card` 入口卡样式。
+- `herpaper-i18n.js`：为 `index.html` 新增的手册 / 专栏文案补齐英文词条（i18n 覆盖审计继续 100%）。
+- `sw.js`：离线壳缓存（`herpaper-shell-v2`）加入四份手册页、`handbook.css` 与 `llms.txt`。
+- `tests/app-static.test.js`：把四份手册页与 `handbook.css` 加入同步契约集合；新增 `tests/handbook.test.js` 对手册结构、入口链接与三步顺序做静态校验。
+- `README.md`：新增「手册与专栏」章节、架构文件表与测试命令（`node --test "tests/*.test.js"`，修正 Node 22 下 `tests/` 目录写法）。
+
+### Fixed
+- `core.js`：补上 EndNote 导出文件（`.enw`，`%0/%T/%A/%J/%D/%V/%N/%P/%R/%X/%K` 标签）的解析。此前导入框接受 `.enw`，但解析器只认 RIS / WoS 标签，导入会提示「未识别的文件格式」。新增 `parseEndNote`（空行分隔多条记录，支持续行与 `%K` 关键词），`parseAny` 按扩展名或文件内容分发；`tests/core-parsers.test.js` 新增两条用例。
+
+### Notes
+- 本次未改 SuPro 仓库（`/Users/Admin/supro`）本身。SuPro 上游同步脚本若要在内嵌版显示同样的手册入口，需要把 `manual.html`、`ai-guide.html`、`phd.html`、`advisors.html`、`handbook.css` 一并加入其同步清单（仓库内 `tests/app-static.test.js` 的 `SYNCED` 集合已登记这 5 个文件）。
+
 ## [1.5.0] — 2026-11-14
 
 ### Added

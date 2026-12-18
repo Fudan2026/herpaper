@@ -2,7 +2,7 @@
  * Never registered inside the SuPro embed (those files are not in the sync set).
  * Strategy: app-shell precache + network-first for API / OpenAlex, cache-first for icons. */
 'use strict';
-const CACHE = 'herpaper-shell-v1';
+const CACHE = 'herpaper-shell-v2';
 const SHELL = [
   './',
   './index.html',
@@ -14,6 +14,12 @@ const SHELL = [
   './herpaper-i18n.js',
   './promo.html',
   './promo.css',
+  './manual.html',
+  './ai-guide.html',
+  './phd.html',
+  './advisors.html',
+  './handbook.css',
+  './llms.txt',
   './offline.html',
   './manifest.webmanifest',
   './assets/herpaper-icon-32.png',

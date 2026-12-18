@@ -49,6 +49,7 @@ test('every runtime file referenced by the app stays inside the supro sync set',
   const SYNCED = new Set([
     'index.html', 'style.css', 'core.js', 'app.js', 'integrations.js',
     'cloud-sync.js', 'herpaper-i18n.js', 'promo.html', 'promo.css',
+    'manual.html', 'ai-guide.html', 'phd.html', 'advisors.html', 'handbook.css',
     'serve.py', 'start.command', 'zotero_sync.py',
     'assets/herpaper-icon-512.png', 'assets/herpaper-icon-192.png',
     'assets/herpaper-icon-64.png', 'assets/herpaper-icon-32.png',

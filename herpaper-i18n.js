@@ -101,6 +101,18 @@
     "篇文献": "items",
     "讲座 / 介绍": "Intro / Slides",
     "立即保存": "Save now",
+    // --- guides & columns (top bar, hero pills, handbook card) ---
+    "用户手册": "User manual",
+    "用户手册 · 3 分钟上手": "User manual · 3-min quick start",
+    "给 AI 用的手册": "Manual for your AI",
+    "PhD students 专栏": "PhD Students column",
+    "导师专栏": "Advisors column",
+    "手册与专栏": "Guides & columns",
+    "第一次来，从这里开始": "New here? Start here",
+    "按上手顺序：检索或导入 → 建库 → 写出第一条引用": "In onboarding order: search or import → build a library → write your first citation",
+    "写给机器人、AI 软件和能操作电脑的工具": "For bots, AI apps and computer-use tools",
+    "为写论文最多的博士生而设：综述、组会、写作、与导师协作": "Built for PhD students who write the most: reviews, group meetings, writing, advisor collaboration",
+    "给课题组导师：共建文献库、共享快照、写作与投稿把关": "For advisors: a shared group library, snapshot links, writing and submission checks",
 
     // --- view 01: search & build ---
     "把文献收进来": "Bring the papers in",

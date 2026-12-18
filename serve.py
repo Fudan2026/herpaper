@@ -194,6 +194,25 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _share_page(self):
+        """只读分享页：复用 index.html，并注入 <base href="/">。
+        /share/<id> 下浏览器会把 style.css / app.js 等相对地址解析成 /share/…，
+        之前这些请求全部拿到 index.html 导致分享页卡在「初始化中」。"""
+        path = (ROOT / "index.html").resolve()
+        if not path.is_file():
+            self._json({"error": "not found"}, 404)
+            return
+        html = path.read_text(encoding="utf-8")
+        if "<base " not in html:
+            html = html.replace("<head>", '<head>\n<base href="/">', 1)
+        body = html.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(body)
+
     def _body(self):
         n = int(self.headers.get("Content-Length") or 0)
         if not n:
@@ -291,7 +310,7 @@ class Handler(BaseHTTPRequestHandler):
                 except zotero_sync.SyncError as exc:
                     return self._json({"error": str(exc), "status": exc.status}, 200)
             if p.startswith("/share/"):
-                return self._file("index.html")
+                return self._share_page()
             if p in ("", "/"):
                 return self._file("index.html")
             return self._file(p.lstrip("/"))

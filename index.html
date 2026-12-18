@@ -49,6 +49,7 @@
         <span class="badge date" id="dateBadge" hidden title="设备系统日期 · 大赛截图合规凭据">—</span>
         <span class="badge" id="modeBadge">检测存储中</span>
         <span class="badge soft"><b id="libCount">0</b> 篇文献</span>
+        <a class="btn small ghost" href="manual.html">用户手册</a>
         <a class="btn small ghost" href="promo.html">讲座 / 介绍</a>
         <button class="btn small" id="btnQuickSave">立即保存</button>
       </div>
@@ -62,6 +63,12 @@
           <div class="hero-tag">START HERE</div>
           <h1>把文献收进来</h1>
           <p>联网检索 OpenAlex / Europe PMC，或把 Web of Science、EndNote、Zotero 导出的文件直接拖进来。入库后其余八项自动全部可用。</p>
+          <div class="hero-links">
+            <a href="manual.html">用户手册 · 3 分钟上手</a>
+            <a href="ai-guide.html">给 AI 用的手册</a>
+            <a href="phd.html">PhD students 专栏</a>
+            <a href="advisors.html">导师专栏</a>
+          </div>
         </div>
         <div class="card">
           <div class="card-hd"><h2>联网检索</h2><span class="muted">开放学术索引 · 实时元数据与被引数</span></div>
@@ -96,6 +103,15 @@
             <textarea id="pasteBox" class="inp area" placeholder="一行一个 DOI，也可直接粘贴 WoS/EndNote 导出文本或 BibTeX&#10;10.1038/nbt.3439&#10;10.1126/science.1258096"></textarea>
             <div class="row-end"><button class="btn primary" id="btnParsePaste">解析并加入库</button></div>
             <div class="howto">DOI 会自动向 OpenAlex 补全作者、期刊、摘要、被引数；离线导入的条目也可用「引文报告」里的批量刷新补全。</div>
+          </div>
+        </div>
+        <div class="card" id="handbookCard">
+          <div class="card-hd"><h2>手册与专栏</h2><span class="muted">第一次来，从这里开始</span></div>
+          <div class="grid4 hb-grid">
+            <a class="hb-item" href="manual.html"><b>用户手册</b><span>按上手顺序：检索或导入 → 建库 → 写出第一条引用</span></a>
+            <a class="hb-item" href="ai-guide.html"><b>给 AI 用的手册</b><span>写给机器人、AI 软件和能操作电脑的工具</span></a>
+            <a class="hb-item" href="phd.html"><b>PhD students 专栏</b><span>为写论文最多的博士生而设：综述、组会、写作、与导师协作</span></a>
+            <a class="hb-item" href="advisors.html"><b>导师专栏</b><span>给课题组导师：共建文献库、共享快照、写作与投稿把关</span></a>
           </div>
         </div>
       </section>

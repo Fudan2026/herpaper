@@ -470,6 +470,46 @@ PD.parseTagged = function (text) {
   return items;
 };
 
+/* EndNote 导出（.enw）：%0 记录类型、%T 题名、%A 作者、%J 期刊、%D 年份…
+ * 空行分隔多条记录，另有少量文件用换行续写同一字段。映射到 recToItem 认识的键。 */
+function parseEndNote(text) {
+  const recs = []; let rec = null, lastTag = null;
+  const isBlank = s => s.trim() === '';
+  text.split(/\r?\n/).forEach(line => {
+    const m = line.match(/^%(\S)\s?(.*)$/);
+    if (m) {
+      const tag = '%' + m[1], val = m[2].trim();
+      if (!rec) rec = {};
+      else if (tag === '%0') { recs.push(rec); rec = {}; } // 下一条记录开始（%0 不重复出现在同一条里）
+      lastTag = tag;
+      (rec[tag] = rec[tag] || []).push(val);
+    } else if (isBlank(line)) {
+      if (rec) { recs.push(rec); rec = null; lastTag = null; }
+    } else if (rec && lastTag) {
+      rec[lastTag][rec[lastTag].length - 1] += ' ' + line.trim();
+    }
+  });
+  if (rec) recs.push(rec);
+  return recs.map(r => {
+    const one = k => (r[k] && r[k][0]) || '';
+    const rec = {};
+    if (one('%T')) rec.TI = [one('%T')];
+    if (r['%A'] && r['%A'].length) rec.AU = r['%A'];
+    if (one('%J')) rec.JO = [one('%J')];
+    else if (one('%B')) rec.JO = [one('%B')];
+    if (one('%D')) rec.PY = [one('%D')];
+    if (one('%V')) rec.VL = [one('%V')];
+    if (one('%N')) rec.IS = [one('%N')];
+    if (one('%P')) rec.SP = [one('%P')];
+    if (one('%R')) rec.DO = [one('%R')];
+    if (one('%X')) rec.AB = [one('%X')];
+    if (r['%K'] && r['%K'].length) rec.KW = r['%K'];
+    if (one('%U')) rec.UR = [one('%U')];
+    if (one('%0')) rec.TY = [one('%0')];
+    return recToItem(rec);
+  }).filter(Boolean);
+}
+
 PD.parseBibtex = function (text) {
   const items = [];
   let pos = 0;
@@ -599,6 +639,7 @@ PD.parseAny = function (text, name) {
   }
   if (/\.bib(tex)?$/.test(n) || /@\w+\s*\{/.test(text.slice(0, 400))) return { items: PD.parseBibtex(text) };
   if (n.endsWith('.csv')) return { items: PD.parseCSV(text) };
+  if (n.endsWith('.enw') || /^%(0|T)\s/m.test(text.slice(0, 600))) return { items: parseEndNote(text) };
   const tagged = PD.parseTagged(text);
   if (tagged.length) return { items: tagged };
   const csv = PD.parseCSV(text);

@@ -1,0 +1,119 @@
+/* HerPaper 手册与专栏页（manual.html / ai-guide.html / phd.html / advisors.html）
+ * 复用 promo.css 的配色与排版令牌，只补充文档型版式：目录、步骤卡、确认框、表格。 */
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* 文档页的顶部主视觉比介绍页矮，先看内容 */
+.hero.doc-hero{padding:48px 0 52px}
+.hero.doc-hero h1{font-size:34px;margin-bottom:14px}
+.hero.doc-hero .lead{font-size:16px;margin-bottom:10px;max-width:840px}
+.hero.doc-hero .hero-desc{margin-bottom:22px}
+.hero.doc-hero .cta-row{margin-bottom:0}
+.hero.phd{background:linear-gradient(115deg,#4338ca 0%,#6d28d9 48%,#be185d 100%)}
+.hero.adv{background:linear-gradient(115deg,#0f766e 0%,#0d9488 46%,#4f46e5 100%)}
+.hero.ai{background:linear-gradient(115deg,#0f172a 0%,#1e3a8a 52%,#0d9488 100%)}
+
+/* 文档布局：左侧目录 + 正文 */
+.doc-wrap{max-width:1120px;margin:0 auto;padding:34px 26px 76px;display:grid;grid-template-columns:228px minmax(0,1fr);gap:34px;align-items:start}
+.toc{position:sticky;top:72px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:15px 14px 12px;box-shadow:var(--shadow);font-size:12.5px}
+.toc b{display:block;font-size:10.5px;letter-spacing:1.8px;color:var(--muted);margin-bottom:7px;font-weight:750}
+.toc a{display:block;padding:5px 7px;border-radius:7px;color:var(--ink2);line-height:1.5}
+.toc a:hover{background:var(--brand-soft);color:var(--brand)}
+.toc a.sub{padding-left:18px;font-size:12px;color:var(--muted)}
+.doc-body{min-width:0}
+.doc-body>section{margin-bottom:36px;scroll-margin-top:76px}
+.doc-body h2{font-size:23px;letter-spacing:-.2px;margin:0 0 12px;font-weight:770;line-height:1.35}
+.doc-body h3{font-size:16px;margin:24px 0 8px;font-weight:730}
+.doc-body h4{font-size:14px;margin:16px 0 6px;font-weight:720}
+.doc-body p{font-size:14px;color:var(--ink2);line-height:1.9;margin:0 0 12px}
+.doc-body ul,.doc-body ol{padding-left:21px;margin:0 0 12px}
+.doc-body li{font-size:13.8px;color:var(--ink2);line-height:1.9;margin-bottom:3px}
+.doc-body li b{color:var(--ink)}
+.doc-body a.inline{color:var(--brand);font-weight:600}
+.doc-body a.inline:hover{text-decoration:underline}
+
+/* 步骤卡 */
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px 20px;box-shadow:var(--shadow);margin:0 0 20px;scroll-margin-top:76px}
+.step-kicker{display:inline-block;font-size:10.5px;letter-spacing:2px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.step h2{margin-bottom:10px}
+.step-no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font-size:13px;font-weight:800;margin-right:8px;vertical-align:2px}
+
+/* 三种路径标签 */
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 12px;padding:10px 13px;background:#f8f9ff;border:1px solid #e3e6fb;border-radius:10px;font-size:13px;color:var(--ink2)}
+.path b{color:var(--ink)}
+.path .arrow{color:var(--muted)}
+
+/* 界面里真实存在的按钮 / 菜单文字 */
+.ui{display:inline-block;background:#eef0ff;color:#3730a3;border:1px solid #d9ddff;border-radius:6px;padding:0 7px;font-size:12.6px;font-weight:650;line-height:1.7;white-space:nowrap}
+.ui.dark{background:#172033;color:#e6e9f5;border-color:#2a3550}
+.ui.green{background:#e2f6ef;color:#0f766e;border-color:#bfe8de}
+code.k{background:#f1f3f9;border-radius:4px;padding:1px 5px;font-size:12px;color:#3730a3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* 确认做成 / 注意 / 小贴士 */
+.check,.warn,.tip,.note-box{border-radius:12px;padding:13px 16px;margin:12px 0 6px;font-size:13.2px;line-height:1.85}
+.check{background:#f0fdf8;border:1px solid #bfe8de;color:#134e4a}
+.check b{color:#0f766e}
+.check ul{margin:4px 0 0;padding-left:19px}
+.check li{color:#134e4a;font-size:13px}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f}
+.tip{background:#eef2ff;border:1px solid #d9ddff;color:#312e81}
+.tip ul,.warn ul{color:inherit}
+.tip li,.warn li{color:inherit;font-size:13px}
+.tip,.warn,.check,.path,.reader-note,.task dd,.doc-body p,.doc-body li{overflow-wrap:anywhere}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;margin:10px 0 14px}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+table.tbl th{background:#f6f7fc;text-align:left;padding:10px 12px;font-weight:720;color:var(--ink);border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.75}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl td b{color:var(--ink)}
+table.tbl.tight td:first-child{white-space:nowrap}
+
+/* 入口卡片（四个栏目互链） */
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0 8px}
+.col-card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);transition:.18s}
+.col-card:hover{transform:translateY(-2px);border-color:#c7cdf5}
+.col-card .k{font-size:10.5px;letter-spacing:1.8px;font-weight:780;color:var(--brand);margin-bottom:6px}
+.col-card h3{margin:0 0 6px;font-size:15.5px;color:var(--ink)}
+.col-card p{margin:0;font-size:12.8px;line-height:1.8;color:var(--ink2)}
+.col-card .go{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:680;color:var(--brand)}
+
+/* 页尾上一份 / 下一份 */
+.pg-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+.pg-foot a{color:var(--brand);font-weight:650}
+
+/* 问答 */
+.faq{border-top:1px solid var(--line);padding:14px 0}
+.faq:first-of-type{border-top:none}
+.faq h3{margin:0 0 5px;font-size:14.5px}
+.faq p{margin:0;font-size:13.3px}
+
+/* 任务卡（AI 手册）：比 step 更紧凑，字段固定 */
+.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;box-shadow:var(--shadow);margin:0 0 16px;scroll-margin-top:76px}
+.task-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.task-hd .id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:750;color:#0f766e;background:#e2f6ef;border-radius:6px;padding:1px 7px}
+.task-hd h3{margin:0;font-size:15.5px}
+.task dl{margin:8px 0 0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 12px;font-size:13.2px;line-height:1.8}
+.task dt{font-weight:740;color:var(--ink)}
+.task dd{margin:0;color:var(--ink2)}
+.task dd ol,.task dd ul{margin:0;padding-left:19px}
+.task dd li{font-size:13px}
+
+/* 人读时的一段提示（AI 手册开头） */
+.reader-note{display:flex;gap:12px;align-items:flex-start;background:#172033;color:#dbe3f4;border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.8;margin-bottom:26px}
+.reader-note b{color:#fff}
+.reader-note a{color:#a5b4fc;font-weight:650}
+
+@media(max-width:900px){
+  .doc-wrap{grid-template-columns:1fr;padding:22px 18px 56px;gap:18px}
+  .toc{position:static;order:-1}
+  .cols{grid-template-columns:1fr}
+  .hero.doc-hero h1{font-size:27px}
+  .task dl{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .toc,.pg-foot,.nav{display:none!important}
+  .doc-wrap{display:block;padding:0}
+  .step,.task,.col-card{box-shadow:none;break-inside:avoid}
+}

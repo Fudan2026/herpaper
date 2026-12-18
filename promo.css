@@ -67,6 +67,11 @@ code{background:#f1f3f9;border-radius:4px;padding:1px 5px;font-size:11.5px}
 .card p{margin:0;color:var(--ink2);font-size:13px;line-height:1.8}
 .card .no{font-size:11px;font-weight:750;color:var(--brand);letter-spacing:1px;margin-bottom:8px}
 
+/* 手册与专栏入口卡（promo.html #handbook） */
+a.hb-card{display:block}
+.hb-card .hb-go{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:680;color:var(--brand)}
+a.hb-card:hover .hb-go{text-decoration:underline}
+
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
 .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow)}
