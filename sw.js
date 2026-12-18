@@ -2,7 +2,7 @@
  * Never registered inside the SuPro embed (those files are not in the sync set).
  * Strategy: app-shell precache + network-first for API / OpenAlex, cache-first for icons. */
 'use strict';
-const CACHE = 'herpaper-shell-v2';
+const CACHE = 'herpaper-shell-v3';
 const SHELL = [
   './',
   './index.html',
@@ -48,8 +48,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   // Never cache cross-origin scholarly APIs — always hit the network.
   if (url.origin !== self.location.origin) return;
+  // Dynamic server endpoints (library state, shares, Zotero sync, read-only share pages)
+  // must always hit the network: a cache-first hit here would serve stale JSON forever.
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/zotero/') || url.pathname.startsWith('/share/')) return;
 
-  const isShell = SHELL.some((p) => url.pathname.endsWith(p.replace(/^\.\//, '')) || url.pathname.endsWith('/'));
+  const names = SHELL.map((p) => p.replace(/^\.\//, '')).filter((p) => p && p !== './');
+  const isShell = url.pathname === '/' || url.pathname === '/index.html' ||
+    names.some((p) => url.pathname.endsWith('/' + p) || url.pathname === '/' + p);
   if (isShell || url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.png') || url.pathname.endsWith('.webmanifest')) {
     event.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {

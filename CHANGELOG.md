@@ -18,12 +18,13 @@ All notable changes are documented here, following [Keep a Changelog](https://ke
 - `promo.html`：不再只是讲座介绍页——导航新增「手册与专栏」，首屏新增「用户手册」「给 AI 用的手册」按钮，并新增 `#handbook` 四栏入口区；讲座、核心能力等内容保留。
 - `style.css`：新增 `.hero-links`、`.hb-item` 等入口样式；`promo.css` 新增 `.hb-card` 入口卡样式。
 - `herpaper-i18n.js`：为 `index.html` 新增的手册 / 专栏文案补齐英文词条（i18n 覆盖审计继续 100%）。
-- `sw.js`：离线壳缓存（`herpaper-shell-v2`）加入四份手册页、`handbook.css` 与 `llms.txt`。
+- `sw.js`：离线壳缓存（`herpaper-shell-v3`）加入四份手册页、`handbook.css` 与 `llms.txt`；动态接口 `/api/`、`/zotero/`、`/share/` 直接绕过 Service Worker。
 - `tests/app-static.test.js`：把四份手册页与 `handbook.css` 加入同步契约集合；新增 `tests/handbook.test.js` 对手册结构、入口链接与三步顺序做静态校验。
 - `README.md`：新增「手册与专栏」章节、架构文件表与测试命令（`node --test "tests/*.test.js"`，修正 Node 22 下 `tests/` 目录写法）。
 
 ### Fixed
 - `core.js`：补上 EndNote 导出文件（`.enw`，`%0/%T/%A/%J/%D/%V/%N/%P/%R/%X/%K` 标签）的解析。此前导入框接受 `.enw`，但解析器只认 RIS / WoS 标签，导入会提示「未识别的文件格式」。新增 `parseEndNote`（空行分隔多条记录，支持续行与 `%K` 关键词），`parseAny` 按扩展名或文件内容分发；`tests/core-parsers.test.js` 新增两条用例。
+- `sw.js`：修复 Service Worker 把动态接口也当静态壳缓存的问题。旧逻辑 `SHELL.some(p => url.pathname.endsWith(p.replace(/^\.\//, '')))` 因列表里有 `'./'` 而恒为真，`/api/shares`、`/api/state` 等 GET 请求被 cache-first 命中旧响应——在 serve.py 模式下会造成刚生成的共享链接在列表里不出现、页面读到旧库状态。现在 `/api/`、`/zotero/`、`/share/` 不经 SW，壳路径匹配也改为只匹配根路径与具体文件；缓存名升到 `herpaper-shell-v3`；`tests/handbook.test.js` 新增回归用例。
 
 ### Notes
 - 本次未改 SuPro 仓库（`/Users/Admin/supro`）本身。SuPro 上游同步脚本若要在内嵌版显示同样的手册入口，需要把 `manual.html`、`ai-guide.html`、`phd.html`、`advisors.html`、`handbook.css` 一并加入其同步清单（仓库内 `tests/app-static.test.js` 的 `SYNCED` 集合已登记这 5 个文件）。

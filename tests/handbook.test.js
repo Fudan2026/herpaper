@@ -110,3 +110,11 @@ test('llms.txt and the service worker cache list the handbook pages', () => {
     assert.ok(sw.includes(`'./${f}'`), `sw.js SHELL should precache ${f}`);
   }
 });
+
+test('service worker never intercepts/caches dynamic server endpoints', () => {
+  const sw = readRepoFile('sw.js');
+  assert.ok(sw.includes("startsWith('/api/')"), 'sw.js must bypass /api/ requests');
+  assert.ok(sw.includes("startsWith('/zotero/')"), 'sw.js must bypass /zotero/ requests');
+  assert.ok(sw.includes("startsWith('/share/')"), 'sw.js must bypass /share/ pages');
+  assert.ok(!/const isShell = SHELL\.some\(/.test(sw), 'the old SHELL.some() check matched every path because of "./"');
+});
